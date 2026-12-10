@@ -28,6 +28,8 @@ const canonica = new URL(Astro.url.pathname, Astro.site ?? "https://yatti.app");
 		<link rel="shortcut icon" href="/favicon.ico" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<meta name="apple-mobile-web-app-title" content="Yatti!" />
+		{/* La barra de Safari en iPhone que ofrece abrir o instalar la app. */}
+		<meta name="apple-itunes-app" content="app-id=6811393507" />
 		<link rel="manifest" href="/site.webmanifest" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{titulo}</title>
@@ -57,6 +59,8 @@ const canonica = new URL(Astro.url.pathname, Astro.site ?? "https://yatti.app");
 				}
 			})();
 		</script>
+
+		<slot name="head" />
 	</head>
 	<body>
 		<slot />

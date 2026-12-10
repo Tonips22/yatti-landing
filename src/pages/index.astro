@@ -3,9 +3,32 @@ import Simulador from "@/components/Simulador.astro";
 import Hero from "@/components/Hero.astro";
 import Footer from "@/components/Footer.astro";
 import Layout from "@/layouts/Layout.astro";
+import { ENLACES_TIENDA } from "@/datos/tiendas";
+
+/** Para los buscadores: qué es Yatti y dónde se descarga (schema.org). */
+const DATOS_APP = {
+	"@context": "https://schema.org",
+	"@type": "MobileApplication",
+	name: "Yatti!",
+	url: "https://www.yatti.app/",
+	image: "https://www.yatti.app/marca/yatti-icon.png",
+	description:
+		"Predicciones sobre tus amigos: pon tu porcentaje, resolvedlo juntos y sube en la clasificación. Sin dinero y sin apuestas.",
+	inLanguage: "es",
+	operatingSystem: "iOS, Android",
+	applicationCategory: "GameApplication",
+	downloadUrl: Object.values(ENLACES_TIENDA).filter(Boolean),
+	offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+};
 ---
 
 <Layout>
+	<script
+		slot="head"
+		is:inline
+		type="application/ld+json"
+		set:html={JSON.stringify(DATOS_APP)}
+	/>
 	<main>
 		<Hero />
 		<Simulador />
